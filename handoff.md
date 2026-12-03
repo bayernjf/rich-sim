@@ -1,6 +1,7 @@
-# Handoff · rich-sim（财富模拟 · 产品）
+# Handoff — rich-sim
 
-> 2026-12-01 复核（仅状态核对，无代码改动）：当前分支 `dev`，`git rev-list --count origin/dev..HEAD` = **0**、`origin/main..HEAD` = **0**，工作区干净；`origin/main` 顶部为 `fb3d366 Merge pull request #83 from bayernjf/dev`。11-03 两笔（`3f66024` sync 失败重试退避、`4da1e3e` 对应测试）与 11-26 `c7836ad`（machine-readable todo register）均已推送。RS-01「对外发布」仍无发布证据，保持 open。
+> 2026-12-03 分层：RS-01/03/04 从 active blocker 降为 `planned p3 / prod`——功能侧无发布阻塞，仅剩 owner 发布窗口与法务/外部 API 条件；当前不挡本地自用。
+> 2026-12-01 复核（仅状态核对，无代码改动）：当前分支 `dev`，`git rev-list --count origin/dev..HEAD` = **0**、`origin/main..HEAD` = **0**，工作区干净；`origin/main` 顶部为 `fb3d366 Merge pull request #83 from bayernjf/dev`。11-03 两笔（`3f66024` sync 失败重试退避、`4da1e3e` 对应测试）与 11-26 `c7836ad`（machine-readable todo register）均已推送。
 > 更新时间：2026-10-23。**发布前准备就绪**：生产冒烟 **238 条 FAILS 0**、六路由 200；首访双主线中英文/桌面+移动走查通过（`docs/first-run-walkthrough.md`，结论「可发布」，唯一可选小修是 390 宽 sim 成本表偏挤）；各平台可直接粘贴终稿已备（`docs/launch-posts-final.md`，HN/PH/Reddit/X/中文，硬限制逐字符核对）。**D1 复拉仍仅 10-05（15）/10-08（26）、付费意愿探针 0——功能侧已无发布阻塞，唯一动作是按终稿对外发布**。
 > 上一轮 2026-10-11。**本轮收尾**：结果页 CLS 已修（PR #74，0.9751→0.0091/0.0000）、隐私文案与 `/privacy` 对齐（M5 后「数据不上传」是假承诺，改为「默认不出本机 / 登录后可选同步」）、PRD §9/§11 首次拿到实测数（五路由 LCP/INP/CLS 全达标、对比度 620 文本节点 0 处不达 AA）；待决 #5/#11/#12 关闭。**全局瓶颈仍是真实访客≈0**（裸名事件仅 10-05、10-08，付费意愿探针 0），最高杠杆是把 `docs/showcase-pitch.md` 对外发布。**2026-10-17 补充**：待决 #10（`joy`/`carryingJoy` 有数据无出口）拍板方案 (a) 已实现——商城详情卡相对呈现（爽感高/中/低、持有感轻快/平淡/负担）、不给分，冒烟 238、单测 382。**现值（单测/冒烟/check）统一看 `docs/m4-task-breakdown.md` 顶部那一行**，详细改动日志见文末「已关闭待决（归档）」。
 > 上一轮 2026-10-10（拟物衣柜 S2a：首批 5 件带来源衣物已上架并本地提交，冒烟 224；二手变卖 `9dc93ca` + 拟物衣柜框架 `98a278e` 已上线 push；玩法清单维持 28 项；**C-1 特权通道细化：CEO 任命 $16.5M/年进购物池 + 冠名 $42M 一次性价签独立展示，冒烟 225、单测 302；C-2 家族传承剧本 + C-3 剧情随机已实现（拍板做），冒烟 229、单测 307**）
@@ -9,20 +10,30 @@
 ## 待办登记（标准）
 
 > 本段是本产品唯一活跃待办入口；详细背景见下方原有章节。
-> 最近同步：2026-12-01
+> 最近同步：2026-12-03
 
 <!-- tier:todos v1 -->
 | id | title | status | priority | owner | next | evidence | updated |
 |---|---|---|---|---|---|---|---|
-| RS-01 | 对外发布（素材包已备） | open | p1 | owner | 按终稿在 HN / PH / Reddit / X / 中文渠道发布；当前唯一动作 | `handoff.md` 下一步 | 2026-10-23 |
-| RS-02 | 付费墙 S4 + 支付 G3/G4 | planned | p2 | owner | 先解决访客量或直接按产品判断拍板 | `handoff.md` 待决问题 #2 | 2026-10-23 |
-| RS-03 | 名人原型卡合规复核 | blocked | p2 | external | 等 `deferred #5` 法务复核 | `handoff.md` 待决问题 #6 | 2026-10-23 |
-| RS-04 | AI 衣物图 / 商品插画 | blocked | p2 | external | 等 `OPENAI_API_KEY` | `handoff.md` 仍外部阻塞 | 2026-10-23 |
-| RS-05 | 品牌商标拍板 | planned | p3 | owner | 拍板 | `handoff.md` 仍外部阻塞 | 2026-10-23 |
+| RS-01 | 对外发布（素材包已备） | planned | p3 | owner | 发布素材与终稿已备；等 owner 指定发布窗口；当前不挡本地自用 | `handoff.md` 下一步 | 2026-12-03 |
+| RS-02 | 付费墙 S4 + 支付 G3/G4 | planned | p3 | owner | 先解决访客量或直接按产品判断拍板；后置 | `handoff.md` 待决问题 #2 | 2026-12-03 |
+| RS-03 | 名人原型卡合规复核 | planned | p3 | external | 等 `deferred #5` 法务复核；发布批次启动时再处理 | `handoff.md` 待决问题 #6 | 2026-12-03 |
+| RS-04 | AI 衣物图 / 商品插画 | planned | p3 | external | 等 `OPENAI_API_KEY`；不挡本地核心模拟 | `handoff.md` 仍外部阻塞 | 2026-12-03 |
+| RS-05 | 品牌商标拍板 | planned | p3 | owner | 拍板；后置 | `handoff.md` 仍外部阻塞 | 2026-12-03 |
 <!-- /tier:todos -->
 
----
+## 文档地图
 
+- 文档入口：`docs/README.md`。
+- 待办入口：本文件 `## 待办登记（标准）`。
+
+## 归档惯例
+
+- 最近 5 条变更保留在本文件；更早记录滚入 `docs/handoff-archive-YYYY-MM-DD.md`。
+- 归档文件冻结只读，不再追加新决策。
+
+
+---
 ## 这个仓库是什么
 
 产品全部资产：构想 / 需求 / 架构文档（`docs/`）+ 产品应用代码（`apps/web`）+ 计算引擎（`packages/core`）+ 工程约定（`CONVENTIONS.md`）。
