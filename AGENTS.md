@@ -121,3 +121,9 @@ Node 22（`.nvmrc`）。
 - 不要把占位内容（定价 ¥0/¥39/¥19、标注「示意」的成本数字）当成已定结论写进文档。
 - 不要提交 `docs/` 之外的临时产物、密钥或个人敏感信息。
 - 不要跳过 `git pull --rebase` 直接 push。
+
+## 全局文档与 Git 规范
+
+- Git 分支、提交、PR：遵循 [`bayjf/docs/GIT-CONVENTION.md`](../bayjf/docs/GIT-CONVENTION.md)。
+- 文档目录、命名、handoff 与归档：遵循 [`bayjf/docs/DOC-CONVENTION.md`](../bayjf/docs/DOC-CONVENTION.md)。
+- 本仓文档入口：[`docs/README.md`](docs/README.md)。

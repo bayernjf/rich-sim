@@ -1,4 +1,4 @@
-# Handoff · rich-sim（财富模拟 · 产品）
+# Handoff — rich-sim
 
 > 2026-12-03 分层：RS-01/03/04 从 active blocker 降为 `planned p3 / prod`——功能侧无发布阻塞，仅剩 owner 发布窗口与法务/外部 API 条件；当前不挡本地自用。
 > 2026-12-01 复核（仅状态核对，无代码改动）：当前分支 `dev`，`git rev-list --count origin/dev..HEAD` = **0**、`origin/main..HEAD` = **0**，工作区干净；`origin/main` 顶部为 `fb3d366 Merge pull request #83 from bayernjf/dev`。11-03 两笔（`3f66024` sync 失败重试退避、`4da1e3e` 对应测试）与 11-26 `c7836ad`（machine-readable todo register）均已推送。
@@ -22,8 +22,18 @@
 | RS-05 | 品牌商标拍板 | planned | p3 | owner | 拍板；后置 | `handoff.md` 仍外部阻塞 | 2026-12-03 |
 <!-- /tier:todos -->
 
----
+## 文档地图
 
+- 文档入口：`docs/README.md`。
+- 待办入口：本文件 `## 待办登记（标准）`。
+
+## 归档惯例
+
+- 最近 5 条变更保留在本文件；更早记录滚入 `docs/handoff-archive-YYYY-MM-DD.md`。
+- 归档文件冻结只读，不再追加新决策。
+
+
+---
 ## 这个仓库是什么
 
 产品全部资产：构想 / 需求 / 架构文档（`docs/`）+ 产品应用代码（`apps/web`）+ 计算引擎（`packages/core`）+ 工程约定（`CONVENTIONS.md`）。
