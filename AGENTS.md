@@ -106,14 +106,6 @@ Node 22（`.nvmrc`）。
 - 文档互相引用：改 `PRD.md` 的概念/公式/数字要回查 `product-concept.md`，反之亦然；落地页文案与文档口径不一致时以本仓库文档为准，并提示去改落地页。
 - **不要在文档里写死会变的结论**（分支/推送状态、部署状态、占位数字）——引用前先复核。
 
-## Commit 规范
-
-- 英文 `<type>[(<scope>)]: <subject>`，如 `docs: settle the product name`
-- 原子提交：一次只做一件事（文档与配置分开提交）
-- 不 push（除非用户明确说）
-- 作者保持用户身份，不加 AI co-author
-- 详见 [git-commit-message.md](git-commit-message.md)
-
 ## 不要做的事
 
 - 不要把方案 / 设计的全文复制进 `handoff.md`（只放索引与结论）。
